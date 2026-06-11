@@ -1,0 +1,10 @@
+__pycache__/
+build/
+dist/
+*.pyc
+.DS_Store
+*.zip
+
+# 每日订单数据 / 生成结果 / 错误记录（含客户隐私信息，不入库）
+data/*
+!data/.gitkeep

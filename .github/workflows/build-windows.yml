@@ -1,0 +1,38 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # 允许在 GitHub 页面手动触发
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller rakuten_delivery_dtl.spec
+
+      - name: Package distribution folder
+        run: |
+          mkdir release
+          copy dist\rakuten_delivery_dtl.exe release\
+          copy dict_cmpny.json release\
+          copy product_dict.json release\
+          xcopy template release\template\ /E /I
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rakuten-shipping-windows
+          path: release\
+          retention-days: 30
